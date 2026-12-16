@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ParkSmart | Admin Panel</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- Header -->
+    <header class="admin-header">
+
+        <div class="parksmart-brand">
+    <img src="images/logo.png" alt="ParkSmart Logo">
+    <h2>ParkSmart</h2>
+</div>
+
+        <button class="admin-logout-btn" onclick="logout()">
+            Logout
+        </button>
+
+    </header>
+
+
+    <main class="admin-main">
+
+        <!-- Dashboard Title -->
+        <div class="admin-title">
+
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Manage all parking locations from one dashboard</p>
+            </div>
+
+            <span class="admin-badge">
+                ADMIN CONTROL
+            </span>
+
+        </div>
+
+
+        <!-- Location Selection -->
+        <section class="admin-panel admin-location-selector">
+
+            <div class="location-heading">
+                <div class="location-heading-icon">📍</div>
+
+                <div>
+                    <h2>Manage Parking Location</h2>
+                    <p>Select a location to manage its parking slots</p>
+                </div>
+            </div>
+
+            <label for="adminLocationSelect">
+                Select Parking Location
+            </label>
+
+            <select id="adminLocationSelect">
+
+                <option value="mall">🏬 Shopping Mall</option>
+
+                <option value="hospital">🏥 Hospital</option>
+
+                <option value="university">🎓 University</option>
+
+            </select>
+
+            <div class="selected-location-box">
+                <span>Currently Managing</span>
+
+                <strong id="adminLocationName">
+                    Shopping Mall
+                </strong>
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="admin-stats">
+
+            <div class="admin-stat">
+                <p>Total Slots</p>
+                <h2 id="adminTotal">30</h2>
+            </div>
+
+            <div class="admin-stat">
+                <p>Available</p>
+                <h2 id="adminAvailable">22</h2>
+            </div>
+
+            <div class="admin-stat">
+                <p>Occupied</p>
+                <h2 id="adminOccupied">5</h2>
+            </div>
+
+            <div class="admin-stat">
+                <p>Reserved</p>
+                <h2 id="adminReserved">3</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Parking Slot Management -->
+        <section class="admin-panel">
+
+            <div class="admin-panel-heading">
+
+                <div>
+                    <h2>Parking Slot Management</h2>
+                    <p>Change parking slot status manually</p>
+                </div>
+
+                <!-- Hidden to preserve existing admin.js listener -->
+                <button id="resetParking" class="reset-btn" hidden>
+                    Reset Demo
+                </button>
+
+            </div>
+
+
+            <div class="admin-table-wrap">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Slot ID</th>
+                            <th>Current Status</th>
+                            <th>Change Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminSlotList"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- QR Booking Verification -->
+        <section class="admin-panel">
+
+            <h2>QR Booking Verification</h2>
+
+            <p>Enter the Booking ID obtained from the QR ticket</p>
+
+            <div class="verify-box">
+
+                <input
+                    type="text"
+                    id="verifyBookingId"
+                    placeholder="Enter Booking ID (PS...)"
+                >
+
+                <button id="verifyBookingBtn">
+                    Verify Booking
+                </button>
+
+            </div>
+
+            <div id="verificationResult"></div>
+
+        </section>
+
+
+        <!-- Active Bookings -->
+        <section class="admin-panel">
+
+            <h2>Active Bookings – All Locations</h2>
+
+            <p>View confirmed bookings from every parking location</p>
+
+            <div id="adminBooking">
+                <p>No active booking available.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Admin Authentication -->
+<script>
+    const adminSession = JSON.parse(
+        localStorage.getItem("parkSmartCurrentUser") || "null"
+    );
+
+    if (!adminSession || adminSession.role !== "admin") {
+        window.location.href = "login.html";
+    }
+
+    function logout() {
+        localStorage.removeItem("parkSmartCurrentUser");
+        window.location.href = "login.html";
+    }
+</script>
+
+<!-- Scripts -->
+<script src="js/parking.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkSmart | Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login-page">
+
+<div class="auth-container">
+<div class="parksmart-brand">
+    <img src="images/logo.png" alt="ParkSmart Logo">
+    <h1>ParkSmart</h1>
+
+    </div>
+
+    <div class="auth-card">
+
+        <!-- User / Admin Switch -->
+        <div class="auth-tabs">
+            <button type="button" id="userModeTab"
+                class="auth-tab active">
+                User
+            </button>
+
+            <button type="button" id="adminModeTab"
+                class="auth-tab">
+                Admin
+            </button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm">
+
+            <h2 id="loginHeading">Welcome Back!</h2>
+
+            <p class="auth-description" id="loginDescription">
+                Login to manage your parking.
+            </p>
+
+            <form id="loginFormElement">
+
+                <label>Email Address</label>
+                <input type="email" id="loginEmail"
+                    placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <input type="password" id="loginPassword"
+                    placeholder="Enter your password" required>
+
+                <button type="submit" class="auth-submit"
+                    id="loginButton">
+                    Login to ParkSmart
+                </button>
+
+            </form>
+
+            <!-- Create Account Link -->
+            <p class="auth-switch-text" id="showSignup">
+                Don't have an account?
+                <a href="#" id="goToSignup">Create Account</a>
+            </p>
+
+        </div>
+
+
+        <!-- Signup Form -->
+        <div id="signupForm" style="display:none;">
+
+            <h2>Create Account</h2>
+
+            <p class="auth-description">
+                Join ParkSmart today.
+            </p>
+
+            <form id="signupFormElement">
+
+                <label>Full Name</label>
+                <input type="text" id="signupName"
+                    placeholder="Your full name" required>
+
+                <label>Email Address</label>
+                <input type="email" id="signupEmail"
+                    placeholder="Your email" required>
+
+                <label>Password</label>
+                <input type="password" id="signupPassword"
+                    placeholder="Minimum 6 characters"
+                    minlength="6" required>
+
+                <button type="submit" class="auth-submit">
+                    Create Account
+                </button>
+
+            </form>
+
+            <!-- Login Link -->
+            <p class="auth-switch-text" id="showLogin">
+                Already have an account?
+                <a href="#" id="goToLogin">Login</a>
+            </p>
+
+        </div>
+
+        <div id="authMessage"></div>
+
+        <div class="auth-footer">
+            <p>© 2026 ParkSmart Management System</p>
+        </div>
+
+    </div>
+</div>
+
+<script src="js/auth.js"></script>
+
+<script>
+    // Switch to Signup
+    document.getElementById("goToSignup").addEventListener("click", function(e) {
+        e.preventDefault();
+
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("signupForm").style.display = "block";
+    });
+
+    // Switch to Login
+    document.getElementById("goToLogin").addEventListener("click", function(e) {
+        e.preventDefault();
+
+        document.getElementById("signupForm").style.display = "none";
+        document.getElementById("loginForm").style.display = "block";
+    });
+</script>
+
+</body>
+</html>

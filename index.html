@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+
+    <title>ParkSmart | Smart Parking</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="images/logo.png" alt="ParkSmart Logo">
+            <h2>ParkSmart</h2>
+        </div>
+
+        <nav>
+            <a class="active" href="#">Dashboard</a>
+            <a href="#locations">Parking Locations</a>
+            <a href="#parking">Parking Slots</a>
+            <a href="#booking">My Bookings</a>
+            <a href="admin.html">Admin Panel</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <img src="images/sidebar-car.jpg" alt="ParkSmart Parking">
+            <p>Smart Parking System</p>
+            <small>Version 2.0</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h1>Parking Dashboard</h1>
+                <p>Welcome to ParkSmart Management</p>
+            </div>
+
+         <div class="profile">
+
+    <div class="user-profile-pill">
+        <div class="user-avatar" id="profileAvatar">U</div>
+
+        <div class="user-info">
+            <strong id="profileName">User</strong>
+         
+        </div>
+    </div>
+
+    <button class="logout-btn" onclick="logout()">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 17l5-5-5-5"/>
+            <path d="M15 12H3"/>
+            <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+        </svg>
+        <span>Logout</span>
+    </button>
+
+</div>
+
+        </header>
+
+
+        <!-- LOCATION SELECTION -->
+        <section class="location-section" id="locations">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Choose Parking Location</h2>
+                    <p>Select where you want to park your vehicle.</p>
+                </div>
+            </div>
+<div class="location-grid">
+
+    <!-- SHOPPING MALL -->
+    <div class="location-card">
+
+        <img class="location-image"
+             src="images/mall.png"
+             alt="Shopping Mall">
+
+        <div class="location-content">
+
+            <h3>Shopping Mall</h3>
+
+            <p>Convenient parking for shopping visitors.</p>
+
+            <h4>30 Parking Slots</h4>
+
+            <button type="button"
+                onclick="selectParkingLocation('mall')">
+                Select Location
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- HOSPITAL -->
+    <div class="location-card">
+
+        <img class="location-image"
+             src="images/hospital.png"
+             alt="Hospital">
+
+        <div class="location-content">
+
+            <h3>Hospital</h3>
+
+            <p>Parking facility for patients and visitors.</p>
+
+            <h4>25 Parking Slots</h4>
+
+            <button type="button"
+                onclick="selectParkingLocation('hospital')">
+                Select Location
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- UNIVERSITY -->
+    <div class="location-card">
+
+        <img class="location-image"
+             src="images/university.png"
+             alt="University">
+
+        <div class="location-content">
+
+            <h3>University</h3>
+
+            <p>Parking facility for students and staff.</p>
+
+            <h4>40 Parking Slots</h4>
+
+            <button type="button"
+                onclick="selectParkingLocation('university')">
+                Select Location
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Slots</p>
+                <h2 id="totalSlots">30</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Available</p>
+                <h2 id="availableSlots">22</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Occupied</p>
+                <h2 id="occupiedSlots">5</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Reserved</p>
+                <h2 id="reservedSlots">3</h2>
+            </div>
+
+        </section>
+
+
+        <!-- PARKING SLOTS -->
+        <section class="parking-section" id="parking">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Live Parking Map</h2>
+
+                    <p>
+                        Selected Location:
+                        <strong id="selectedLocationName">
+                            Shopping Mall
+                        </strong>
+                    </p>
+
+                    <p>Select an available parking slot.</p>
+                </div>
+
+                <span class="live">● LIVE SIMULATION</span>
+
+            </div>
+
+            <div class="legend">
+               
+            </div>
+
+            <div class="parking-grid" id="parkingGrid"></div>
+
+        </section>
+
+
+        <!-- BOOKING DETAILS -->
+        <section class="booking-section" id="booking">
+
+            <h2>My Booking</h2>
+
+            <div id="bookingDetails">
+
+                <p>
+                    No active booking.
+                    Select a parking slot above.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- SCRIPTS -->
+
+<script src="js/auth.js"></script>
+
+<script>
+    requireAuth("user");
+
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("parkSmartCurrentUser") || "null"
+    );
+
+    if (loggedInUser) {
+        document.getElementById("profileName").textContent =
+            loggedInUser.name;
+
+        document.getElementById("profileAvatar").textContent =
+            loggedInUser.name.charAt(0).toUpperCase();
+    }
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script src="js/parking.js"></script>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
